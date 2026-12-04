@@ -1109,8 +1109,10 @@ def edit_ticket_fields(
     first = reader.pages[0]
     width = float(first.mediabox.width)
     height = float(first.mediabox.height)
-    replace_identifiers = bool(fields.get("qr_number", "").strip() and fields.get("qr_code", "").strip())
-    _remove_editable_text(first, reader, profile, include_identifiers=replace_identifiers)
+    has_qr_code = bool(fields.get("qr_code", "").strip())
+    replace_identifiers = bool(fields.get("qr_number", "").strip() and has_qr_code)
+    remove_identifiers = has_qr_code if template == "teleticket" else replace_identifiers
+    _remove_editable_text(first, reader, profile, include_identifiers=remove_identifiers)
     if reconstructed_qr:
         _remove_original_qr_image(first, reader)
 
@@ -1148,14 +1150,21 @@ def edit_ticket_fields(
                     ticket_fields[name],
                     _wrap_location(value) if name == "location" else [value],
                 )
-    if replace_identifiers and template in {"teleticket", "ticketmaster"}:
-        if template == "teleticket":
+    if template == "teleticket" and has_qr_code:
+        if fields.get("qr_number", "").strip():
             _draw_centered_replacement(
                 overlay,
                 height,
                 ticket_fields["qr_number"],
                 f"{profile['number_prefix']}{fields.get('qr_number', '').strip()}",
             )
+        _draw_centered_replacement(
+            overlay,
+            height,
+            ticket_fields["qr_code"],
+            fields.get("qr_code", "").strip(),
+        )
+    elif replace_identifiers and template == "ticketmaster":
         _draw_centered_replacement(
             overlay,
             height,

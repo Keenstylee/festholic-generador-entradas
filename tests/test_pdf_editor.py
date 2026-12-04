@@ -111,6 +111,25 @@ def test_default_template_contains_bacilos_data():
     }
 
 
+def test_teleticket_upper_qr_number_is_manual_and_optional():
+    source = (ROOT / "assets" / "plantilla-teleticket.pdf").read_bytes()
+    detected = inspect_ticket_fields(source)
+
+    without_upper_number = edit_ticket_fields(
+        source,
+        {**detected, "qr_number": "", "qr_code": "1234567890123456"},
+    )
+    without_number_text = PdfReader(BytesIO(without_upper_number)).pages[0].extract_text()
+    assert "1234567890123456" in without_number_text
+
+    with_upper_number = edit_ticket_fields(
+        source,
+        {**detected, "qr_number": "54321", "qr_code": "1234567890123456"},
+    )
+    with_number_text = PdfReader(BytesIO(with_upper_number)).pages[0].extract_text()
+    assert "54321" in with_number_text
+
+
 def test_ticketmaster_template_is_detected_and_editable():
     source = (ROOT / "assets" / "plantilla-ticketmaster.pdf").read_bytes()
     assert detect_ticket_template(source) == "ticketmaster"
