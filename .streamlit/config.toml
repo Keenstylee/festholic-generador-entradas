@@ -1,17 +1,17 @@
 [theme]
-base = "light"
-primaryColor = "#942452"
-backgroundColor = "#F5F3EF"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#262227"
-linkColor = "#832549"
-borderColor = "#D9D4CF"
+base = "dark"
+primaryColor = "#FF2E9F"
+backgroundColor = "#09090B"
+secondaryBackgroundColor = "#15151A"
+textColor = "#F7F7FA"
+linkColor = "#25C9E8"
+borderColor = "#29292F"
 showWidgetBorder = true
-baseRadius = "8px"
-buttonRadius = "8px"
+baseRadius = "12px"
+buttonRadius = "12px"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap"
-baseFontSize = 16
+baseFontSize = 14
 baseFontWeight = 400
 headingFontSizes = ["32px", "24px", "19px", "16px", "14px", "12px"]
 headingFontWeights = [700, 700, 700, 650, 650, 650]
@@ -20,20 +20,17 @@ redColor = "#FF5B72"
 orangeColor = "#FF7043"
 yellowColor = "#F2C94C"
 greenColor = "#51D98A"
-blueColor = "#832549"
+blueColor = "#25C9E8"
 violetColor = "#B889FF"
 grayColor = "#8A8A96"
-chartCategoricalColors = ["#942452", "#832549", "#FF7043", "#51D98A", "#B889FF", "#F2C94C"]
+chartCategoricalColors = ["#FF2E9F", "#25C9E8", "#FF7043", "#51D98A", "#B889FF", "#F2C94C"]
 
 [theme.sidebar]
-backgroundColor = "#EEEAE6"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#262227"
-borderColor = "#D9D4CF"
-primaryColor = "#832549"
+backgroundColor = "#0D0D11"
+secondaryBackgroundColor = "#15151A"
+textColor = "#F7F7FA"
+borderColor = "#24242A"
+primaryColor = "#25C9E8"
 
 [server]
 headless = true
-
-[client]
-toolbarMode = "minimal"
